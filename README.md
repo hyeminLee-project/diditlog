@@ -8,7 +8,7 @@ Astro로 만든 정적 사이트이며, `main` 브랜치에 푸시하면 GitHub 
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/diditlog/
+npm run dev      # http://localhost:4321/
 npm run build    # dist/ 에 결과물 생성
 ```
 
@@ -34,19 +34,34 @@ topic: System Design · Engineering Lessons
 
 본문에서 쓸 수 있는 꾸밈 요소는 `src/styles/global.css` 아래쪽의 `.view`, `.steps`, `.options`, `.todo`, `.closing` 을 참고하세요. 첫 글에 사용 예가 있습니다.
 
+## 워드프레스에서 쓰기
+
+`hyeminly.wordpress.com`에 **발행한 공개 글**은 빌드할 때 자동으로 가져와 이 사이트 디자인으로 보여 줍니다. 매시 17분에 자동으로 다시 빌드하고, 바로 반영하려면 저장소 **Actions → Deploy to GitHub Pages → Run workflow**를 누릅니다.
+
+워드프레스의 카테고리와 태그로 글 정보를 지정합니다. 카테고리와 태그 어느 쪽에 넣어도 됩니다(시리즈 이름만 카테고리).
+
+| 지정할 것 | 워드프레스에서 | 없으면 |
+| --- | --- | --- |
+| 언어 | 태그 `ko` (한국어 글일 때) | 영어 글로 처리 |
+| 분류 | `try`, `build`, `learn`, `log` 중 하나 | `log` |
+| 번호 | 태그 `002` 처럼 숫자 세 자리 | 번호 없이 표시 |
+| 시리즈 이름 | 카테고리 `Engineering Log` 등 | 분류 이름(예: LOG) |
+| 주제 | 그 밖의 태그들 | 표시 안 함 |
+
+- 한국어판과 영어판을 짝지으려면 한국어 글의 슬러그를 `영어글슬러그-ko` 로 맞춥니다.
+- 마크다운 글과 워드프레스 글의 주소(슬러그)와 언어가 같으면 **마크다운 글이 우선**합니다.
+- 초안과 비공개 글은 가져오지 않습니다.
+- 연동을 끄고 빌드하려면 `WP_SYNC=off npm run build`.
+- 저장소에 60일 동안 변경이 없으면 GitHub가 예약 실행을 자동으로 멈춥니다. Actions 탭에서 다시 켤 수 있습니다.
+
 ## 처음 배포할 때
 
 1. GitHub 저장소 **Settings → Pages → Build and deployment → Source** 를 **GitHub Actions** 로 바꿉니다.
-2. `main`에 푸시합니다. Actions 탭에서 배포가 끝나면 `https://hyeminlee-project.github.io/diditlog/` 에서 열립니다.
+2. `main`에 푸시합니다. Actions 탭에서 배포가 끝나면 `https://hyeminly.blog/` 에서 열립니다.
 
-저장소 이름이 `diditlog`가 아니면 `astro.config.mjs`의 `base` 값을 `/저장소이름` 으로 바꾸세요.
+## 도메인
 
-## 도메인 연결 (예: hyeminly.blog)
-
-1. `public/CNAME` 파일을 만들고 도메인 한 줄만 적습니다. 예: `hyeminly.blog`
-2. `astro.config.mjs`에서 `site`를 `https://hyeminly.blog` 로, `base`를 `/` 로 바꿉니다.
-3. 도메인 등록 업체의 DNS에 GitHub Pages가 안내하는 레코드를 추가합니다. 값은 GitHub 문서 "Managing a custom domain for your GitHub Pages site"에서 확인하세요.
-4. 저장소 **Settings → Pages → Custom domain** 에 도메인을 입력하고, 인증서가 발급되면 **Enforce HTTPS** 를 켭니다.
+`hyeminly.blog`를 쓰도록 `astro.config.mjs`에 설정돼 있습니다. 도메인은 저장소 **Settings → Pages → Custom domain**에서 지정하며, DNS에는 GitHub Pages용 A 레코드 4개와 `www` CNAME(`hyeminlee-project.github.io`)이 들어 있습니다.
 
 ## 구조
 
