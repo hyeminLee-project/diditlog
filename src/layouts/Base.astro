@@ -5,6 +5,7 @@ import { LANGS, homeUrl, t } from '../lib/posts.js';
 const { title, description, lang = 'en', alternates = {} } = Astro.props;
 const pageTitle = title ? `${title} · diditlog` : 'diditlog';
 const strings = t[lang];
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -13,6 +14,7 @@ const strings = t[lang];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description ?? strings.tagline} />
+    {canonical && <link rel="canonical" href={canonical} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" />
