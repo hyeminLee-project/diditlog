@@ -1,0 +1,21 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Cats from '../../../components/Cats.astro';
+import EntryList from '../../../components/EntryList.astro';
+import { LANGS, CATEGORIES, postsIn, homeUrl, url, t } from '../../../lib/posts.js';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => CATEGORIES.map((cat) => ({ params: { lang, cat } })));
+}
+const { lang, cat } = Astro.params;
+const entries = postsIn(lang).filter((p) => p.category === cat);
+const alternates = Object.fromEntries(LANGS.map((code) => [code, url(`/${code}/c/${cat}/`)]));
+---
+<Base lang={lang} title={cat.toUpperCase()} alternates={alternates}>
+  <a class="mono" style="font-size:13px;padding:12px 0;align-self:flex-start" href={homeUrl(lang)}>{t[lang].back}</a>
+  <Cats lang={lang} current={cat} />
+  <section class="entries">
+    <h2 class="mono" style="text-transform:uppercase">{cat}.</h2>
+    <EntryList entries={entries} lang={lang} />
+  </section>
+</Base>

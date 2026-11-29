@@ -1,0 +1,9 @@
+---
+import { CATEGORIES, url } from '../lib/posts.js';
+const { lang, current } = Astro.props;
+---
+<nav class="cats" aria-label="Categories">
+  {CATEGORIES.map((cat) => (
+    <a href={url(`/${lang}/c/${cat}/`)} aria-current={cat === current ? 'true' : undefined}>{cat}</a>
+  ))}
+</nav>

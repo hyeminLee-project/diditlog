@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts, postUrl, homeUrl, formatDate, t } from '../../lib/posts.js';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { lang: post.lang, slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = post;
+const alternates = Object.fromEntries(posts.filter((p) => p.slug === post.slug).map((p) => [p.lang, postUrl(p)]));
+---
+<Base lang={post.lang} title={post.title} description={post.subtitle} alternates={alternates}>
+  <article class="post">
+    <a class="back" href={homeUrl(post.lang)}>{t[post.lang].back}</a>
+    <div class="kicker">{post.series} / {post.number}</div>
+    <h1>{post.title}</h1>
+    {post.subtitle && <p class="subtitle">{post.subtitle}</p>}
+    <div class="meta">{post.topic} · {formatDate(post.date, post.lang)}</div>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

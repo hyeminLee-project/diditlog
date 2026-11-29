@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Cats from './Cats.astro';
+import EntryList from './EntryList.astro';
+import { postsIn, t, url } from '../lib/posts.js';
+const { lang } = Astro.props;
+const strings = t[lang];
+---
+<Base lang={lang}>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="#entries">{strings.journal}</a>
+  </nav>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="kicker status">System online</div>
+      <h1>Curiosity.exe is running.</h1>
+      <p>{strings.tagline}</p>
+      <p class="prompt">Try it. Do it. Log it. _</p>
+    </div>
+    <div class="mascot"><img src={url('/mascot.png')} alt="diditlog mascot: a pixel art golden retriever" width="640" height="640" /></div>
+  </section>
+  <Cats lang={lang} />
+  <section class="entries" id="entries">
+    <h2>{strings.latest}</h2>
+    <EntryList entries={postsIn(lang)} lang={lang} />
+  </section>
+</Base>

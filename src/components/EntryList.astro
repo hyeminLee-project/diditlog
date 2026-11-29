@@ -1,0 +1,13 @@
+---
+import { postUrl, formatDate, langsFor, t } from '../lib/posts.js';
+const { entries, lang } = Astro.props;
+---
+{entries.length === 0 && <p class="empty">{t[lang].empty}</p>}
+{entries.map((p) => (
+  <a class="entry" href={postUrl(p)}>
+    <span class="kicker">{p.series} / {p.number}</span>
+    <span class="title">{p.title}</span>
+    <span class="meta">{p.topic} · {formatDate(p.date, lang)}</span>
+    <span class="avail">{langsFor(p.slug).map((code) => <span>{code}</span>)}</span>
+  </a>
+))}

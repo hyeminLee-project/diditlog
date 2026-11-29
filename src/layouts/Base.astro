@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import { LANGS, homeUrl, t } from '../lib/posts.js';
+
+const { title, description, lang = 'en', alternates = {} } = Astro.props;
+const pageTitle = title ? `${title} · diditlog` : 'diditlog';
+const strings = t[lang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description ?? strings.tagline} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="logo" href={homeUrl(lang)}>diditlog.</a>
+        <nav class="langs" aria-label="Language">
+          {LANGS.map((code, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true">/</span>}
+              <a href={alternates[code] ?? homeUrl(code)} aria-current={code === lang ? 'true' : undefined}>{code.toUpperCase()}</a>
+            </>
+          ))}
+        </nav>
+      </header>
+      <slot />
+      <footer class="site-footer">
+        <span>© {new Date().getFullYear()} diditlog. {strings.footer}</span>
+        <nav aria-label="Social">
+          <a href="https://github.com/hyeminLee-project">GitHub</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>
